@@ -53,9 +53,13 @@ while logout.capitalize() != "N":
         print(color(f"{score}/5", 1))
 
     #write score with datetime
-    with open("week9/quiz_score.csv", "a") as file:
-        file.write(f"{score},{str(datetime.now())}\n")
-        print("score logged!")
+    try:
+        with open("week9/quiz_score.csv", "a") as file:
+            file.write(f"{score},{str(datetime.now())}\n")
+            print("score logged!")
+    except FileNotFoundError:
+        with open("week9/quiz_score.csv", "w") as file:
+            file.write("score,date\n")
 
     score = 0
     logout = input("Go again? :D\n(Y/N): ").capitalize()
